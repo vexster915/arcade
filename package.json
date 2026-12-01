@@ -1,0 +1,9 @@
+{
+  "name": "arcade-pages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/preview.mjs",
+    "seal": "node tools/seal.mjs"
+  }
+}

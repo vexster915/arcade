@@ -1,0 +1,126 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: #f5f5fa;
+  background: #10131b;
+  --muted: #b4b9cb;
+  --line: #363947;
+  --panel: #171b26;
+  --accent: #d9fa72;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; }
+button, input, a { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .65; }
+:focus-visible { outline: 3px solid #e9ffae; outline-offset: 4px; }
+a { color: inherit; text-decoration: none; }
+
+.masthead {
+  min-height: 74px;
+  padding: .75rem clamp(1rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark { display: flex; align-items: center; gap: .75rem; font-size: 1.25rem; font-weight: 750; letter-spacing: -.035em; }
+.mark { width: 1.05rem; height: 1.05rem; border: 3px solid var(--accent); border-radius: .2rem; transform: rotate(-14deg); }
+main { padding: clamp(1rem, 4vw, 4rem); }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2.6rem, 6.5vw, 6.15rem); line-height: .97; letter-spacing: -.075em; }
+
+.gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  max-width: 72rem;
+  min-height: min(34rem, calc(100dvh - 160px));
+  margin: clamp(0rem, 3vh, 2rem) auto;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.gate-body { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 5.2vw, 5rem); z-index: 1; }
+#unlock-form { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+#passphrase {
+  min-width: min(100%, 155px);
+  flex: 1 1 155px;
+  padding: .85rem 1rem;
+  border: 1px solid #555969;
+  border-radius: .65rem;
+  color: #fff;
+  background: #10131b;
+}
+#passphrase::placeholder { color: #b4b9cb; }
+.primary, .quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; border: 1px solid transparent; border-radius: .65rem; padding: .7rem 1rem; font-weight: 650; }
+.primary { color: #171e0b; background: var(--accent); }
+.primary:hover { background: #ebffab; }
+.quiet { color: #f0f1fa; background: #232737; border-color: #3d4151; }
+.quiet:hover { background: #34394d; }
+.status { color: #ffb5b3; min-height: 1.5rem; margin-top: .8rem; }
+
+.gate-art {
+  position: relative;
+  min-height: 14rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 58% 45%, #363b71 0%, #252946 53%, #1a1e32 95%);
+  border-left: 1px solid var(--line);
+}
+
+.gate-art::before, .gate-art::after, .gate-art span {
+  position: absolute;
+  content: "";
+  inset: 50% auto auto 50%;
+  width: clamp(9rem, 23vw, 21rem);
+  aspect-ratio: 1;
+  border: 1px solid #9da7fd55;
+  border-radius: 18%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+}
+.gate-art::before { width: clamp(11rem, 31vw, 29rem); transform: translate(-50%, -50%) rotate(-24deg); }
+.gate-art::after { width: clamp(7rem, 14vw, 13rem); border-color: #e8ffb59e; background: linear-gradient(145deg, #dafa70c9, #66a44614); box-shadow: 0 0 4rem #c8ff8026; }
+.gate-art span { background: repeating-linear-gradient(0deg, #c6ccff28 0 1px, transparent 1px 1rem), repeating-linear-gradient(90deg, #c6ccff28 0 1px, transparent 1px 1rem); }
+
+.library { max-width: 72rem; margin: 2rem auto; }
+.library h1 { font-size: clamp(2.4rem, 5vw, 4.6rem); margin-bottom: 2rem; }
+.games { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 25rem)); gap: 1rem; }
+.game-card { display: flex; flex-direction: column; align-items: stretch; width: 100%; min-height: 15rem; padding: 0; text-align: left; color: #fff; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; background: var(--panel); }
+.game-card:hover { border-color: var(--accent); }
+.game-art { min-height: 7rem; background: repeating-linear-gradient(150deg, #c4cafa24 0 1px, transparent 1px 1.2rem), radial-gradient(ellipse at 32% 70%, #687949, #303555 65%, #1b1d35); }
+.game-info { padding: 1.2rem; display: grid; gap: .35rem; }
+.game-name { font-size: 1.5rem; font-weight: 750; letter-spacing: -.03em; }
+.game-description { color: var(--muted); line-height: 1.45; }
+.game-launch-note { margin-top: .4rem; color: var(--accent); font-size: .9rem; }
+
+.player { height: max(30rem, calc(100dvh - 74px - 2 * clamp(1rem, 4vw, 4rem))); display: flex; flex-direction: column; margin: 0 auto; border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; background: #0b0d15; }
+.player:fullscreen, .player.viewport { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+.player.viewport { position: fixed; inset: 0; z-index: 2; }
+.player-bar { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: .55rem .75rem; gap: .5rem; background: var(--panel); border-bottom: 1px solid var(--line); }
+.toolbar { display: flex; flex-wrap: wrap; gap: .35rem; }
+.toolbar .quiet { padding-inline: .7rem; font-size: .9rem; }
+.play-area, #frame-slot { flex: 1; min-height: 0; position: relative; }
+#frame-slot, #frame-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player-menu { position: absolute; z-index: 1; top: .65rem; right: .65rem; padding: .5rem; display: grid; gap: .35rem; width: min(14rem, calc(100% - 1.3rem)); background: var(--panel); border: 1px solid var(--line); border-radius: .65rem; box-shadow: 0 1rem 3rem #0008; }
+.external-game { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.25rem; overflow: auto; }
+.external-card { max-width: 27rem; text-align: center; }
+.external-card h2 { font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -.055em; }
+.external-card p { color: var(--muted); margin-top: .8rem; line-height: 1.45; }
+.external-card .primary { margin: 1.4rem auto .1rem; }
+.external-tip { font-size: .9rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 680px) {
+  .gate { grid-template-columns: 1fr; }
+  .gate-body { grid-row: 2; }
+  .gate-art { min-height: 9.5rem; border-left: 0; border-bottom: 1px solid var(--line); }
+  .gate-art::before { width: 13rem; }
+  .gate-art span { width: 10rem; }
+  .gate-art::after { width: 6rem; }
+  #unlock-form { margin-top: 1.5rem; }
+}
