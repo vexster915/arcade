@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131b">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self' https:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'self' https:; base-uri 'none'; form-action 'none'">
   <title>Arcade</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./main.js"></script>
@@ -16,19 +16,26 @@
   </header>
 
   <main>
-    <section id="library" class="library" aria-labelledby="library-title">
-      <h1 id="library-title">Choose a game</h1>
-      <ul class="games">
-        <li>
-          <a class="game-card" href="./openfront/">
-            <span class="game-art" aria-hidden="true"></span>
-            <span class="game-info">
-              <span class="game-name">OpenFront</span>
-              <span class="game-description">Single-player strategy against bots.</span>
-            </span>
-          </a>
-        </li>
-      </ul>
+    <section id="gate" class="gate" aria-labelledby="gate-title">
+      <div class="gate-body">
+        <h1 id="gate-title">What’s the<br>password?</h1>
+        <form id="unlock-form">
+          <label for="passphrase" class="visually-hidden">Arcade password</label>
+          <input id="passphrase" type="password" placeholder="Enter password" required spellcheck="false" autocapitalize="none" autocomplete="current-password" maxlength="256">
+          <button id="unlock" type="submit" class="primary" disabled>Unlock</button>
+        </form>
+        <p id="gate-status" class="status" role="status" aria-live="polite"></p>
+        <noscript>Turn on JavaScript to unlock the arcade.</noscript>
+      </div>
+      <div class="gate-art" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section id="library" class="library" aria-labelledby="library-title" hidden>
+      <div class="library-heading">
+        <h1 id="library-title" tabindex="-1">Choose a game</h1>
+        <button id="lock" class="quiet" type="button">Lock</button>
+      </div>
+      <ul id="games" class="games"></ul>
     </section>
 
     <section id="player" class="player" aria-label="Game player" hidden>
