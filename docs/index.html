@@ -18,7 +18,7 @@
   <main>
     <section id="gate" class="gate" aria-labelledby="gate-title">
       <div class="gate-body">
-        <h1 id="gate-title">What’s the<br>password?</h1>
+        <h1 id="gate-title">What's the<br>password?</h1>
         <form id="unlock-form">
           <label for="passphrase" class="visually-hidden">Arcade password</label>
           <input id="passphrase" type="password" placeholder="Enter password" required spellcheck="false" autocapitalize="none" autocomplete="current-password" maxlength="256">
@@ -35,12 +35,19 @@
         <h1 id="library-title" tabindex="-1">Choose a game</h1>
         <button id="lock" class="quiet" type="button">Lock</button>
       </div>
+      <div class="library-filters">
+        <label class="visually-hidden" for="search-games">Search games</label>
+        <input id="search-games" type="search" placeholder="Search games" autocomplete="off" spellcheck="false">
+        <label class="visually-hidden" for="game-category">Game category</label>
+        <select id="game-category"><option value="">All categories</option></select>
+      </div>
+      <p id="game-count" class="game-count" role="status"></p>
       <ul id="games" class="games"></ul>
     </section>
 
     <section id="player" class="player" aria-label="Game player" hidden>
       <div id="frame-slot"></div>
-      <button id="fullscreen" class="fullscreen-button" type="button" title="Press Esc to exit fullscreen">Fullscreen</button>
+      <button id="fullscreen" class="fullscreen-button" type="button" title="Press Shift+Esc to exit fullscreen">Fullscreen</button>
       <p id="fullscreen-status" role="status" hidden></p>
     </section>
   </main>

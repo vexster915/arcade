@@ -34,12 +34,21 @@ export function validateCatalog(catalog) {
       throw new Error('Every game needs a name, description, and URL.');
     }
 
-    const local = /^\.\/(?:[a-z0-9-]+\/)+$/i.test(game.url);
+    const local = /^\.\/(?:[a-z0-9-]+\/)+$/i.test(game.url) ||
+      /^\.\/minis\/\?game=[a-z0-9-]+$/.test(game.url) ||
+      /^\.\/puzzles\/[a-z0-9-]+\.html$/.test(game.url);
     const url = local ? null : new URL(game.url);
     if (url && (url.protocol !== 'https:' || url.username || url.password)) {
-      throw new Error('Game URLs must be a local folder or HTTPS without embedded credentials.');
+      throw new Error('Game URLs must be a supported local path or HTTPS without embedded credentials.');
     }
-    return { name: game.name, description: game.description, url: url?.href ?? game.url };
+    const gameRecord = { name: game.name, description: game.description, url: url?.href ?? game.url };
+    if (game.category !== undefined) {
+      if (typeof game.category !== 'string' || !/^[A-Za-z][A-Za-z &-]{0,27}$/.test(game.category)) {
+        throw new Error('Expected a short game category.');
+      }
+      gameRecord.category = game.category;
+    }
+    return gameRecord;
   });
 }
 

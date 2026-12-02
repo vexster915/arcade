@@ -1,0 +1,22 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #20283a;
+  background: #f0f0ee;
+}
+
+body { margin: 0; padding: .6rem; }
+button { font: inherit; }
+#gamemenu { margin-bottom: .5rem; font-size: .93rem; }
+#gamemenu li > * { padding: .4rem .55rem; }
+#puzzlecanvascontain {
+  display: grid;
+  place-items: center;
+  height: calc(100dvh - 7.4rem);
+  min-height: 10rem;
+}
+#puzzlecanvas { max-width: 100%; max-height: 100%; }
+#puzzlecanvas:focus-visible { outline: 2px solid #535c88; outline-offset: 2px; }
+#statusbar { max-width: 42rem; margin: .35rem auto; text-align: center; }
+.puzzle-help { max-width: 48rem; margin: .6rem auto; }
+.puzzle-help summary { width: fit-content; cursor: pointer; }
+.puzzle-help p { line-height: 1.45; }

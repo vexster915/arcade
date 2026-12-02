@@ -87,15 +87,22 @@ h1 { font-size: clamp(2.6rem, 6.5vw, 6.15rem); line-height: .97; letter-spacing:
 .gate-art span { background: repeating-linear-gradient(0deg, #c6ccff28 0 1px, transparent 1px 1rem), repeating-linear-gradient(90deg, #c6ccff28 0 1px, transparent 1px 1rem); }
 
 .library { max-width: 72rem; margin: 2rem auto; }
-.library-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.library-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 .library h1 { font-size: clamp(2.4rem, 5vw, 4.6rem); }
-.games { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 25rem)); gap: 1rem; }
-.game-card { display: flex; flex-direction: column; align-items: stretch; width: 100%; min-height: 15rem; padding: 0; text-align: left; color: #fff; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; background: var(--panel); }
+.library-filters { display: flex; flex-wrap: wrap; gap: .6rem; }
+.library-filters input, .library-filters select { min-height: 2.75rem; padding: .65rem .8rem; border: 1px solid #555969; border-radius: .65rem; background: var(--panel); color: inherit; font: inherit; }
+.library-filters input { flex: 1 1 15rem; min-width: 0; }
+.library-filters input::placeholder { color: var(--muted); }
+.game-count { margin: .9rem 0; color: var(--muted); }
+.games { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .75rem; }
+.game-card { display: flex; flex-direction: column; height: 100%; min-height: 8.2rem; color: #fff; border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; background: var(--panel); }
 .game-card:hover { border-color: var(--accent); }
-.game-art { min-height: 7rem; background: repeating-linear-gradient(150deg, #c4cafa24 0 1px, transparent 1px 1.2rem), radial-gradient(ellipse at 32% 70%, #687949, #303555 65%, #1b1d35); }
-.game-info { padding: 1.2rem; display: grid; gap: .35rem; }
-.game-name { font-size: 1.5rem; font-weight: 750; letter-spacing: -.03em; }
-.game-description { color: var(--muted); line-height: 1.45; }
+.game-art { height: .3rem; background: #a99af4; }
+.game-card[data-category="Strategy"] .game-art { background: #7dcfff; }
+.game-card[data-category="Arcade"] .game-art { background: var(--accent); }
+.game-info { padding: .95rem 1rem 1.1rem; display: grid; gap: .35rem; }
+.game-name { font-size: 1.25rem; font-weight: 750; letter-spacing: -.03em; }
+.game-description { color: var(--muted); line-height: 1.4; }
 
 .player { display: flex; flex-direction: column; gap: .65rem; }
 #frame-slot {

@@ -29,6 +29,24 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      - name: Build the portable puzzle collection
+        run: |
+          puzzle_source=puzzles-20261129.8291b01
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 \
+            "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/$puzzle_source.tar.gz" \
+            --output "$puzzle_source.tar.gz"
+          echo "6692bd2f089c92a7fa912c5c6de32a595d20eafe422cc130f027c0349192b7e1  $puzzle_source.tar.gz" | sha256sum --check
+          tar -xzf "$puzzle_source.tar.gz"
+          git clone --depth 1 --branch 3.1.74 https://github.com/emscripten-core/emsdk.git puzzle-sdk
+          test "$(git -C puzzle-sdk rev-parse HEAD)" = 3d6d8ee910466516a53e665b86458faa81dae9ba
+          ./puzzle-sdk/emsdk install 3.1.74
+          ./puzzle-sdk/emsdk activate 3.1.74
+          source puzzle-sdk/emsdk_env.sh
+          emcmake cmake -S "$puzzle_source" -B puzzle-build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+          read -ra puzzle_targets <<< "$(node tools/prepare-puzzles.mjs --targets)"
+          cmake --build puzzle-build --parallel 4 --target "${puzzle_targets[@]}"
+          node tools/prepare-puzzles.mjs "$puzzle_source" puzzle-build docs/puzzles
       - name: Build OpenFront single-player
         working-directory: upstream
         env:
@@ -46,6 +64,8 @@ jobs:
           cp upstream/LICENSE upstream/LICENSE-ASSETS docs/openfront/
           test -s docs/index.html
           test -s docs/catalog.enc.json
+          test -s docs/minis/index.html
+          test "$(find docs/puzzles -name '*.wasm' | wc -l)" -eq 40
           node --check docs/main.js
           test -s docs/openfront/index.html
           test ! -d docs/openfront/proprietary

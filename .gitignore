@@ -1,2 +1,6 @@
 /games.local.json
+/docs/puzzles/*.html
+/docs/puzzles/*.js
+/docs/puzzles/*.wasm
+/docs/puzzles/LICENSE.txt
 *.log
