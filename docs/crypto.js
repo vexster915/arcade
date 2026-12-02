@@ -30,16 +30,16 @@ export function validateCatalog(catalog) {
 
   return catalog.map(game => {
     if (!game || typeof game.name !== 'string' || !game.name.trim() ||
-        typeof game.description !== 'string' || typeof game.url !== 'string' ||
-        !['embedded', 'external'].includes(game.mode)) {
-      throw new Error('Every game needs a name, description, HTTPS URL, and a supported mode.');
+        typeof game.description !== 'string' || typeof game.url !== 'string') {
+      throw new Error('Every game needs a name, description, and URL.');
     }
 
-    const url = new URL(game.url);
-    if (url.protocol !== 'https:' || url.username || url.password) {
-      throw new Error('Game URLs must use HTTPS without embedded credentials.');
+    const local = /^\.\/(?:[a-z0-9-]+\/)+$/i.test(game.url);
+    const url = local ? null : new URL(game.url);
+    if (url && (url.protocol !== 'https:' || url.username || url.password)) {
+      throw new Error('Game URLs must be a local folder or HTTPS without embedded credentials.');
     }
-    return { name: game.name, description: game.description, url: url.href, mode: game.mode };
+    return { name: game.name, description: game.description, url: url?.href ?? game.url };
   });
 }
 

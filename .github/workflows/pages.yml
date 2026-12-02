@@ -1,0 +1,64 @@
+name: Deploy arcade to GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check out licensed OpenFront source
+        uses: actions/checkout@v6
+        with:
+          repository: openfrontio/OpenFrontIO
+          ref: 31b47662464598cf0420fe859694e7938bb20039
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Build OpenFront single-player
+        working-directory: upstream
+        env:
+          VITE_ARCADE_SINGLEPLAYER: '1'
+          CDN_BASE: /arcade/openfront
+        run: |
+          npm install --global --ignore-scripts npm@12.1.0
+          npm ci --ignore-scripts --no-audit --no-fund
+          node ../tools/prepare-openfront.mjs .
+          npx --no-install vite build --mode development --base=/arcade/openfront/
+      - name: Assemble and check the static site
+        run: |
+          mkdir -p docs/openfront
+          cp -a upstream/static/. docs/openfront/
+          cp upstream/LICENSE upstream/LICENSE-ASSETS docs/openfront/
+          test -s docs/catalog.enc.json
+          test -s docs/openfront/index.html
+          test ! -d docs/openfront/proprietary
+          test "$(du -sb docs | cut -f1)" -lt 1000000000
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

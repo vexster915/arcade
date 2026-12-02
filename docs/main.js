@@ -11,7 +11,6 @@ const notice = byId('gate-status');
 const gamesList = byId('games');
 const lock = byId('lock');
 const frameSlot = byId('frame-slot');
-const external = byId('external-game');
 const full = byId('fullscreen');
 const menuToggle = byId('player-menu-toggle');
 const menu = byId('player-menu');
@@ -64,39 +63,23 @@ function playGame(game, button) {
   lastGameButton = button;
   setMenu(false);
   byId('player-title').textContent = game.name;
-  byId('original').href = game.url;
-  byId('play-original').href = game.url;
-  byId('external-title').textContent = game.name;
-  byId('external-description').textContent = game.description;
-  external.hidden = game.mode === 'embedded';
-  byId('original').hidden = game.mode === 'external';
-  full.hidden = game.mode === 'external';
-
-  if (game.mode === 'embedded') {
-    const frame = document.createElement('iframe');
-    frame.title = game.name;
-    frame.referrerPolicy = 'no-referrer';
-    frame.allow = 'fullscreen';
-    frame.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-forms allow-popups allow-pointer-lock');
-    frame.src = game.url;
-    frameSlot.replaceChildren(frame);
-  } else {
-    window.open(game.url, '_blank', 'noopener,noreferrer');
-  }
+  const frame = document.createElement('iframe');
+  frame.title = game.name;
+  frame.referrerPolicy = 'no-referrer';
+  frame.allow = "fullscreen 'none'";
+  frame.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-forms allow-pointer-lock');
+  frame.src = game.url;
+  frameSlot.replaceChildren(frame);
 
   show(player);
-  (game.mode === 'embedded' ? full : byId('play-original')).focus();
+  full.focus();
 }
 
 async function stopPlayer() {
   setMenu(false);
   await exitFullscreen();
   frameSlot.replaceChildren();
-  byId('original').removeAttribute('href');
-  byId('play-original').removeAttribute('href');
   byId('player-title').textContent = '';
-  byId('external-title').textContent = '';
-  byId('external-description').textContent = '';
 }
 
 function showGames(catalog) {
@@ -117,12 +100,6 @@ function showGames(catalog) {
     description.className = 'game-description';
     description.textContent = game.description;
     info.append(title, description);
-    if (game.mode === 'external') {
-      const launchNote = document.createElement('span');
-      launchNote.className = 'game-launch-note';
-      launchNote.textContent = 'Opens in a new tab';
-      info.append(launchNote);
-    }
     button.append(art, info);
     button.addEventListener('click', () => playGame(game, button));
     item.append(button);

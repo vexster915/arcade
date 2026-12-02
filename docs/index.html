@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131b">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'self' https:; base-uri 'none'; form-action 'none'">
   <title>Arcade</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./main.js"></script>
@@ -40,21 +40,12 @@
       <header class="player-bar">
         <strong id="player-title"></strong>
         <div class="toolbar">
-          <a id="original" class="quiet" target="_blank" rel="noopener noreferrer">Open original</a>
           <button id="fullscreen" class="quiet" type="button">Fullscreen</button>
           <button id="player-menu-toggle" class="quiet" type="button" aria-expanded="false" aria-controls="player-menu">Menu</button>
         </div>
       </header>
       <div class="play-area">
         <div id="frame-slot"></div>
-        <div id="external-game" class="external-game" hidden>
-          <div class="external-card">
-            <h2 id="external-title"></h2>
-            <p id="external-description"></p>
-            <a id="play-original" class="primary" target="_blank" rel="noopener noreferrer">Play in new tab</a>
-            <p class="external-tip">Use your browser’s fullscreen command in the game tab.</p>
-          </div>
-        </div>
         <aside id="player-menu" class="player-menu" aria-label="Game menu" hidden>
           <button id="resume" class="quiet" type="button">Resume</button>
           <button id="back" class="quiet" type="button">Back to games</button>
