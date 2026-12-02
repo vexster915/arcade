@@ -5,53 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131b">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'self' https:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self' https:; base-uri 'none'; form-action 'none'">
   <title>Arcade</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./main.js"></script>
 </head>
 <body>
   <header class="masthead">
-    <div class="wordmark"><span class="mark" aria-hidden="true"></span> Arcade</div>
-    <button id="lock" class="quiet" type="button" hidden>Lock</button>
+    <a id="arcade-home" class="wordmark" href="./"><span class="mark" aria-hidden="true"></span> Arcade</a>
   </header>
 
   <main>
-    <section id="gate" class="gate" aria-labelledby="gate-title">
-      <div class="gate-body">
-        <h1 id="gate-title">What’s the<br>password?</h1>
-        <form id="unlock-form">
-          <label for="passphrase" class="visually-hidden">Arcade password</label>
-          <input id="passphrase" type="password" placeholder="Enter password" required spellcheck="false" autocapitalize="none" autocomplete="current-password" maxlength="256">
-          <button id="unlock" type="submit" class="primary" disabled>Unlock</button>
-        </form>
-        <p id="gate-status" class="status" role="status" aria-live="polite"></p>
-        <noscript>Turn on JavaScript to unlock the arcade.</noscript>
-      </div>
-      <div class="gate-art" aria-hidden="true"><span></span></div>
+    <section id="library" class="library" aria-labelledby="library-title">
+      <h1 id="library-title">Choose a game</h1>
+      <ul class="games">
+        <li>
+          <a class="game-card" href="./openfront/">
+            <span class="game-art" aria-hidden="true"></span>
+            <span class="game-info">
+              <span class="game-name">OpenFront</span>
+              <span class="game-description">Single-player strategy against bots.</span>
+            </span>
+          </a>
+        </li>
+      </ul>
     </section>
 
-    <section id="library" class="library" aria-labelledby="library-title" hidden>
-      <h1 id="library-title" tabindex="-1">Choose a game</h1>
-      <ul id="games" class="games"></ul>
-    </section>
-
-    <section id="player" class="player" aria-labelledby="player-title" hidden>
-      <header class="player-bar">
-        <strong id="player-title"></strong>
-        <div class="toolbar">
-          <button id="fullscreen" class="quiet" type="button">Fullscreen</button>
-          <button id="player-menu-toggle" class="quiet" type="button" aria-expanded="false" aria-controls="player-menu">Menu</button>
-        </div>
-      </header>
-      <div class="play-area">
-        <div id="frame-slot"></div>
-        <aside id="player-menu" class="player-menu" aria-label="Game menu" hidden>
-          <button id="resume" class="quiet" type="button">Resume</button>
-          <button id="back" class="quiet" type="button">Back to games</button>
-          <button id="player-lock" class="quiet" type="button">Lock arcade</button>
-        </aside>
-      </div>
+    <section id="player" class="player" aria-label="Game player" hidden>
+      <div id="frame-slot"></div>
+      <button id="fullscreen" class="fullscreen-button" type="button" title="Press Esc to exit fullscreen">Fullscreen</button>
+      <p id="fullscreen-status" role="status" hidden></p>
     </section>
   </main>
 </body>

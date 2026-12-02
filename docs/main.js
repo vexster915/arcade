@@ -1,168 +1,61 @@
-import { openCatalog } from './crypto.js';
-
 const byId = id => document.getElementById(id);
-const gate = byId('gate');
+const home = byId('arcade-home');
 const library = byId('library');
 const player = byId('player');
-const form = byId('unlock-form');
-const passphrase = byId('passphrase');
-const unlock = byId('unlock');
-const notice = byId('gate-status');
-const gamesList = byId('games');
-const lock = byId('lock');
 const frameSlot = byId('frame-slot');
-const full = byId('fullscreen');
-const menuToggle = byId('player-menu-toggle');
-const menu = byId('player-menu');
-let sealedCatalog;
-let lastGameButton;
+const fullscreen = byId('fullscreen');
+const fullscreenStatus = byId('fullscreen-status');
+let currentGame;
 
-function show(view) {
-  gate.hidden = view !== gate;
-  library.hidden = view !== library;
-  player.hidden = view !== player;
-  lock.hidden = view === gate;
+function isRegularClick(event) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
-function setMenu(open) {
-  menu.hidden = !open;
-  menuToggle.setAttribute('aria-expanded', String(open));
-  if (open) byId('resume').focus();
-}
-
-function updateFullscreen() {
-  const active = document.fullscreenElement === player || player.classList.contains('viewport');
-  full.textContent = active ? 'Exit fullscreen' : 'Fullscreen';
-}
-
-async function exitFullscreen() {
-  player.classList.remove('viewport');
-  if (document.fullscreenElement === player) await document.exitFullscreen().catch(() => {});
-  updateFullscreen();
-}
-
-async function toggleFullscreen() {
-  if (document.fullscreenElement === player || player.classList.contains('viewport')) {
-    await exitFullscreen();
-    return;
-  }
-  if (document.fullscreenEnabled && player.requestFullscreen) {
-    try {
-      await player.requestFullscreen();
-      updateFullscreen();
-      return;
-    } catch {
-      // Expand within the viewport if the browser declines native fullscreen.
-    }
-  }
-  player.classList.add('viewport');
-  updateFullscreen();
-}
-
-function playGame(game, button) {
-  lastGameButton = button;
-  setMenu(false);
-  byId('player-title').textContent = game.name;
+function playGame(gameLink) {
   const frame = document.createElement('iframe');
-  frame.title = game.name;
+  frame.title = gameLink.querySelector('.game-name').textContent;
   frame.referrerPolicy = 'no-referrer';
   frame.allow = "fullscreen 'none'";
   frame.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-forms allow-pointer-lock');
-  frame.src = game.url;
+  frame.src = gameLink.href;
+
   frameSlot.replaceChildren(frame);
-
-  show(player);
-  full.focus();
+  currentGame = gameLink;
+  fullscreenStatus.hidden = true;
+  library.hidden = true;
+  player.hidden = false;
+  if (fullscreen.disabled) frame.focus();
+  else fullscreen.focus({ preventScroll: true });
 }
 
-async function stopPlayer() {
-  setMenu(false);
-  await exitFullscreen();
-  frameSlot.replaceChildren();
-  byId('player-title').textContent = '';
-}
-
-function showGames(catalog) {
-  const items = catalog.map(game => {
-    const item = document.createElement('li');
-    const button = document.createElement('button');
-    const art = document.createElement('span');
-    const info = document.createElement('span');
-    const title = document.createElement('span');
-    const description = document.createElement('span');
-    button.type = 'button';
-    button.className = 'game-card';
-    art.className = 'game-art';
-    art.setAttribute('aria-hidden', 'true');
-    info.className = 'game-info';
-    title.className = 'game-name';
-    title.textContent = game.name;
-    description.className = 'game-description';
-    description.textContent = game.description;
-    info.append(title, description);
-    button.append(art, info);
-    button.addEventListener('click', () => playGame(game, button));
-    item.append(button);
-    return item;
+for (const gameLink of library.querySelectorAll('.game-card')) {
+  gameLink.addEventListener('click', event => {
+    if (!isRegularClick(event)) return;
+    event.preventDefault();
+    playGame(gameLink);
   });
-
-  gamesList.replaceChildren(...items);
-  show(library);
-  byId('library-title').focus();
 }
 
-async function lockArcade() {
-  await stopPlayer();
-  gamesList.replaceChildren();
-  lastGameButton = undefined;
-  notice.textContent = '';
-  show(gate);
-  passphrase.focus();
-}
-
-form.addEventListener('submit', async event => {
+home.addEventListener('click', event => {
+  if (!currentGame || !isRegularClick(event)) return;
   event.preventDefault();
-  if (!sealedCatalog || unlock.disabled) return;
-  unlock.disabled = true;
-  passphrase.readOnly = true;
-  notice.textContent = '';
+  frameSlot.replaceChildren();
+  player.hidden = true;
+  library.hidden = false;
+  currentGame.focus();
+  currentGame = undefined;
+});
 
+fullscreen.disabled = !document.fullscreenEnabled || typeof frameSlot.requestFullscreen !== 'function';
+if (fullscreen.disabled) fullscreen.title = 'Fullscreen is unavailable in this browser view';
+
+fullscreen.addEventListener('click', async () => {
   try {
-    showGames(await openCatalog(sealedCatalog, passphrase.value));
-    passphrase.value = '';
+    fullscreenStatus.hidden = true;
+    await frameSlot.requestFullscreen();
+    frameSlot.firstElementChild?.focus();
   } catch {
-    notice.textContent = 'That password didn’t unlock the arcade.';
-    passphrase.focus();
-    passphrase.select();
-  } finally {
-    passphrase.readOnly = false;
-    unlock.disabled = false;
+    fullscreenStatus.textContent = 'Fullscreen is unavailable in this browser view.';
+    fullscreenStatus.hidden = false;
   }
 });
-
-lock.addEventListener('click', lockArcade);
-byId('player-lock').addEventListener('click', lockArcade);
-full.addEventListener('click', toggleFullscreen);
-document.addEventListener('fullscreenchange', updateFullscreen);
-menuToggle.addEventListener('click', () => setMenu(menu.hidden));
-byId('resume').addEventListener('click', () => { setMenu(false); menuToggle.focus(); });
-byId('back').addEventListener('click', async () => {
-  await stopPlayer();
-  show(library);
-  lastGameButton?.focus();
-});
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || player.hidden) return;
-  if (!menu.hidden) { setMenu(false); menuToggle.focus(); }
-  else if (player.classList.contains('viewport')) exitFullscreen();
-});
-
-try {
-  if (!globalThis.crypto?.subtle) throw new Error('Web Crypto unavailable.');
-  const response = await fetch('./catalog.enc.json', { cache: 'no-cache' });
-  if (!response.ok) throw new Error('Catalog unavailable.');
-  sealedCatalog = await response.json();
-  unlock.disabled = false;
-} catch {
-  notice.textContent = 'The arcade is unavailable. Open its HTTPS link and reload.';
-}

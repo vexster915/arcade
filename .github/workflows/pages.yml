@@ -44,7 +44,8 @@ jobs:
           mkdir -p docs/openfront
           cp -a upstream/static/. docs/openfront/
           cp upstream/LICENSE upstream/LICENSE-ASSETS docs/openfront/
-          test -s docs/catalog.enc.json
+          test -s docs/index.html
+          node --check docs/main.js
           test -s docs/openfront/index.html
           test ! -d docs/openfront/proprietary
           test "$(du -sb docs | cut -f1)" -lt 1000000000
