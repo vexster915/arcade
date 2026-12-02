@@ -1,4 +1,4 @@
-import { openCatalog } from './crypto.js';
+import { openCatalog } from './crypto.js?v=2';
 
 const byId = id => document.getElementById(id);
 const home = byId('arcade-home');
@@ -130,7 +130,7 @@ form.addEventListener('submit', async event => {
     showGames(await openCatalog(sealedCatalog, passphrase.value));
     passphrase.value = '';
   } catch {
-    gateStatus.textContent = 'That password didn't unlock the arcade.';
+    gateStatus.textContent = "That password didn't unlock the arcade.";
     passphrase.focus();
     passphrase.select();
   } finally {

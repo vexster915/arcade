@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'self' https:; base-uri 'none'; form-action 'none'">
   <title>Arcade</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./main.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script type="module" src="./main.js?v=2"></script>
 </head>
 <body>
   <header class="masthead">
@@ -18,7 +18,7 @@
   <main>
     <section id="gate" class="gate" aria-labelledby="gate-title">
       <div class="gate-body">
-        <h1 id="gate-title">What's the<br>password?</h1>
+        <h1 id="gate-title">What’s the<br>password?</h1>
         <form id="unlock-form">
           <label for="passphrase" class="visually-hidden">Arcade password</label>
           <input id="passphrase" type="password" placeholder="Enter password" required spellcheck="false" autocapitalize="none" autocomplete="current-password" maxlength="256">

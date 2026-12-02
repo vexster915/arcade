@@ -29,6 +29,11 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      - name: Check arcade scripts
+        run: |
+          for script in docs/*.js docs/minis/*.js tools/prepare-puzzles.mjs; do
+            node --check "$script"
+          done
       - name: Build the portable puzzle collection
         run: |
           puzzle_source=puzzles-20261129.8291b01
@@ -44,7 +49,8 @@ jobs:
           source puzzle-sdk/emsdk_env.sh
           emcmake cmake -S "$puzzle_source" -B puzzle-build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-          read -ra puzzle_targets <<< "$(node tools/prepare-puzzles.mjs --targets)"
+          puzzle_target_list="$(node tools/prepare-puzzles.mjs --targets)"
+          read -ra puzzle_targets <<< "$puzzle_target_list"
           cmake --build puzzle-build --parallel 4 --target "${puzzle_targets[@]}"
           node tools/prepare-puzzles.mjs "$puzzle_source" puzzle-build docs/puzzles
       - name: Build OpenFront single-player

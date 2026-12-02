@@ -29,12 +29,12 @@ export const neonRally = {
         for (const car of traffic) {
           car.y += (215 + elapsed * 5.5) * dt;
           if (Math.abs(car.y - 405) >= (car.marker ? 35 : 52) || Math.abs(car.x - x) >= 46) continue;
-          if (!car.marker) return `Rally ended � ${score} markers`;
+          if (!car.marker) return `Rally ended · ${score} markers`;
           car.y = HEIGHT + 61;
           score++;
         }
         traffic = traffic.filter(car => car.y < HEIGHT + 60);
-        if (elapsed >= 45) return `Finish line � ${score} markers!`;
+        if (elapsed >= 45) return `Finish line · ${score} markers!`;
       },
       draw(ctx) {
         box(ctx, 0, 0, WIDTH, HEIGHT, colors.night);
@@ -200,7 +200,7 @@ export const pinpoint = {
           streak = 0;
           if (target.life <= 0) placeTarget();
         }
-        if (elapsed >= 30) return `${score} points � ${hits} hits`;
+        if (elapsed >= 30) return `${score} points · ${hits} hits`;
       },
       draw(ctx) {
         grid(ctx);

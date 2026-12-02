@@ -163,7 +163,7 @@ export const pulsePong = {
         }
         if (ball.x < -14) { opponent.points++; serve(-1); }
         if (ball.x > WIDTH + 14) { paddle.points++; serve(1); }
-        if (opponent.points === 7 || paddle.points === 7) return `${paddle.points}-${opponent.points} � ${paddle.points === 7 ? 'You win!' : 'Rival wins'}`;
+        if (opponent.points === 7 || paddle.points === 7) return `${paddle.points}–${opponent.points} · ${paddle.points === 7 ? 'You win!' : 'Rival wins'}`;
       },
       draw(ctx) {
         box(ctx, 0, 0, WIDTH, HEIGHT, colors.night);

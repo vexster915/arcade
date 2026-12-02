@@ -41,7 +41,7 @@ if (process.argv[2] === '--targets') {
       .replace(/<p>\s*Link to this puzzle:[\s\S]*?<\/p>/, '<span hidden><a id="permalink-desc"></a><a id="permalink-seed"></a></span>')
       .replace(/<h1 align=center>[^<]+<\/h1>\s*<h2 align=center>[^<]+<\/h2>\s*<hr>/, '')
       .replace('<hr>\n\n', '<details class="puzzle-help"><summary>How to play</summary>\n')
-      .replace(/<p align="center">\s*<a href="\.\.\/doc\/[\s\S]*?<\/body>/, '<p>Simon Tatham's Portable Puzzle Collection. <a href="./LICENSE.txt">License</a></p>\n</details>\n</body>');
+      .replace(/<p align="center">\s*<a href="\.\.\/doc\/[\s\S]*?<\/body>/, '<p>Simon Tatham&apos;s Portable Puzzle Collection. <a href="./LICENSE.txt">License</a></p>\n</details>\n</body>');
     if (!html.includes('<details class="puzzle-help">') || !html.includes('</details>\n</body>')) {
       throw new Error(`Could not format the instructions for ${game}`);
     }
